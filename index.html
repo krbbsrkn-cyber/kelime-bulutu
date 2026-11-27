@@ -11,26 +11,36 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.35}
 .wrap{max-width:560px;margin:0 auto;padding:14px}
-h1{font-size:1.5rem;margin:2px 0 10px;text-align:center;background:linear-gradient(90deg,#ef4444,#f59e0b,#16a34a,#2563eb,#c026d3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px}
+h1{font-size:1.45rem;margin:0;background:linear-gradient(90deg,#ef4444,#f59e0b,#16a34a,#2563eb,#c026d3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.snd-btn{padding:6px 10px;font-size:.82rem;border-radius:10px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 select,button{font:inherit;color:var(--text)}
 select{flex:1;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
-button{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:600}
+button{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:600;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 button.primary{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border-color:transparent;font-size:1.05rem;padding:12px 22px}
-button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 .tile{overflow-wrap:anywhere}
-@media (max-width:380px){.tile{font-size:.9rem}.col{grid-auto-rows:56px}.flash{font-size:1.7rem}}
-.tabs button{flex:1}
+@media (max-width:380px){.tile{font-size:.9rem}.col{grid-auto-rows:56px}.col.pic-col{grid-auto-rows:74px}.flash{font-size:1.7rem}.tabs button{padding:9px 6px;font-size:.88rem}}
+.tabs button{flex:1;padding:10px 8px}
 .grades button{flex:1;font-size:1.05rem;padding:12px 6px}
 .grades button.on{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border-color:transparent}
 .tabs button.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
 .hide{display:none!important}
-.flash{height:210px;border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:2.1rem;font-weight:800;color:#fff;cursor:pointer;user-select:none;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2),0 6px 14px rgba(0,0,0,.18);padding:12px}
+.flash{position:relative;height:210px;border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:2.1rem;font-weight:800;color:#fff;cursor:pointer;user-select:none;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2),0 6px 14px rgba(0,0,0,.18);padding:16px}
 .flash small{display:block;font-size:.8rem;font-weight:500;opacity:.85;margin-top:8px}
+.flash .f-vis{font-size:2.4rem;line-height:1;margin-bottom:6px;display:flex;justify-content:center;align-items:center}
+.flash .f-vis svg{width:46px;height:46px}
+.speak-fab{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:1.15rem;display:flex;align-items:center;justify-content:center;padding:0;backdrop-filter:blur(4px)}
+.speak-fab:active{transform:scale(.9)}
 .count{color:var(--muted);text-align:center;margin:8px 0}
 .list{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 14px;margin-top:6px}
-.item{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px solid var(--line)}
-.item:last-child{border:0}.item span:last-child{color:var(--muted)}
+.item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 2px;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item-l{display:flex;align-items:center;gap:8px;font-weight:600}
+.item-vis{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
+.item-vis svg{width:22px;height:22px}
+.item-r{display:flex;align-items:center;gap:8px;color:var(--muted);text-align:right}
+.mini-spk{border:1px solid var(--line);background:var(--soft);color:var(--accent);border-radius:8px;padding:3px 7px;font-size:.8rem}
 .hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
 .stat{background:var(--card);border:2px solid var(--line);border-radius:12px;text-align:center;padding:6px 4px}
 .stat b{display:block;font-size:1.25rem}.stat span{font-size:.72rem;color:var(--muted)}
@@ -38,15 +48,20 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#f59e0b,#db2777);transition:width .3s}
 .board{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .col{display:grid;grid-auto-rows:60px;gap:8px}
+.col.pic-col{grid-auto-rows:82px}
 .head{text-align:center;font-weight:700;color:var(--muted);font-size:.85rem;margin-bottom:4px}
-.tile{border:0;border-radius:14px;color:#fff;font-weight:800;font-size:1.02rem;padding:6px;background:var(--c);box-shadow:inset 0 -5px 0 rgba(0,0,0,.22),0 3px 7px rgba(0,0,0,.2);transition:transform .12s;text-shadow:0 1px 2px rgba(0,0,0,.25);line-height:1.15}
+.tile{border:0;border-radius:14px;color:#fff;font-weight:800;font-size:1.02rem;padding:6px;background:var(--c);box-shadow:inset 0 -5px 0 rgba(0,0,0,.22),0 3px 7px rgba(0,0,0,.2);transition:transform .12s;text-shadow:0 1px 2px rgba(0,0,0,.25);line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center}
+.tile.pic{background:var(--card);border:3px solid var(--c);color:var(--text);text-shadow:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08),0 3px 8px rgba(0,0,0,.12);padding:4px}
+.tile.pic .em{font-size:2.6rem;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}
+.tile.pic svg{width:52px;height:52px}
 .tile:active{transform:scale(.96)}
-.tile.sel{transform:scale(1.07);outline:4px solid #fff;box-shadow:0 0 0 7px var(--c),0 0 22px 8px rgba(255,255,255,.7)}
+.tile.sel{transform:scale(1.06);outline:4px solid #fff;box-shadow:0 0 0 7px var(--c),0 0 22px 8px rgba(255,255,255,.7)}
+.tile.pic.sel{background:var(--soft)}
 .tile.pop{animation:pop .35s forwards}
 .tile.shake{animation:shake .35s}
 .tile.in{animation:in .3s}
 .tile.empty{visibility:hidden}
-@keyframes pop{40%{transform:scale(1.3) rotate(8deg);filter:brightness(1.4)}100%{transform:scale(0) rotate(-20deg);opacity:0}}
+@keyframes pop{40%{transform:scale(1.25) rotate(6deg);filter:brightness(1.3)}100%{transform:scale(0) rotate(-18deg);opacity:0}}
 @keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 @keyframes in{from{transform:scale(0)}to{transform:scale(1)}}
 .overlay{text-align:center;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px 16px}
@@ -58,7 +73,10 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit
 </head>
 <body>
 <div class="wrap">
-  <h1>🍬 Kelime Patlat</h1>
+  <div class="topbar">
+    <h1>🍬 Kelime Patlat</h1>
+    <button id="sndToggle" class="snd-btn" title="Sesli telaffuz">🔊 Ses: Açık</button>
+  </div>
   <div class="row grades" id="grades"></div>
   <div id="pick" class="count">Önce sınıfını seç 👆</div>
   <div id="app" class="hide">
@@ -66,6 +84,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit
   <div class="row tabs">
     <button id="tLearn" class="on">📖 Öğren</button>
     <button id="tGame">💥 Eşleştir</button>
+    <button id="tPic">🖼️ Resim Patlat</button>
   </div>
 
   <section id="learn">
@@ -101,12 +120,32 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit
     </div>
     <div id="end" class="overlay hide"></div>
   </section>
+
+  <section id="picGame" class="hide">
+    <div id="pStart" class="overlay">
+      <h2>Resmi bul ve patlat! 🖼️</h2>
+      <p style="color:var(--muted)">Soldaki görsele, sonra sağdaki İngilizce karşılığına dokun. Kelimeye dokunduğunda telaffuzunu da duyarsın!</p>
+      <button class="primary" id="pGo">Başla</button>
+    </div>
+    <div id="pPlay" class="hide">
+      <div class="hud">
+        <div class="stat"><b id="pScore">0</b><span>PUAN</span></div>
+        <div class="stat"><b id="pCombo">x0</b><span>KOMBO</span></div>
+        <div class="stat"><b id="pTime">0:00</b><span>SÜRE</span></div>
+      </div>
+      <div class="bar"><i id="pProg"></i></div>
+      <div class="board">
+        <div><div class="head">GÖRSEL</div><div class="col pic-col" id="pL"></div></div>
+        <div><div class="head">ENGLISH 🔊</div><div class="col pic-col" id="pR"></div></div>
+      </div>
+    </div>
+    <div id="pEnd" class="overlay hide"></div>
+  </section>
   </div>
 </div>
 
 <script>
 // ===== ÜNİTELER: yeni ünite eklemek için aşağıya aynı biçimde ekleyin =====
-// Biçim: "İngilizce|Türkçe; İngilizce|Türkçe; ..."  (kelimeleri noktalı virgül ayırır)
 const P = s => s.split(";").map(x => x.split("|").map(y => y.trim()));
 const UNITS8 = [
  { name: "Unit 1 – Friendship", words: P("close friend|yakın arkadaş; invite|davet etmek; invitation|davet; accept|kabul etmek; refuse|reddetmek; apologize|özür dilemek; join|katılmak; trust|güvenmek; honest|dürüst; jealous|kıskanç; generous|cömert; loyal|sadık; reliable|güvenilir; stubborn|inatçı; caring|şefkatli; arrogant|kibirli; adventurous|maceracı; helpful|yardımsever; self-centered|bencil; secret|sır; celebrate|kutlamak; opportunity|fırsat; excuse|mazeret; deadline|son tarih; enemy|düşman; share|paylaşmak; lie|yalan söylemek; relationship|ilişki; customer|müşteri; waiter|garson") },
@@ -120,8 +159,6 @@ const UNITS8 = [
  { name: "Unit 9 – Science", words: P("experiment|deney; laboratory|laboratuvar; scientist|bilim insanı; invention|icat; discover|keşfetmek; research|araştırma; microscope|mikroskop; telescope|teleskop; planet|gezegen; gravity|yerçekimi; energy|enerji; electricity|elektrik; magnet|mıknatıs; atom|atom; chemical|kimyasal; gas|gaz; liquid|sıvı; solid|katı; result|sonuç; hypothesis|hipotez; observe|gözlemlemek; measure|ölçmek; material|madde; force|kuvvet; battery|pil; machine|makine; technology|teknoloji; solution|çözüm; prove|kanıtlamak") },
  { name: "Unit 10 – Natural Forces", words: P("earthquake|deprem; flood|sel; volcano|yanardağ; tornado|hortum; hurricane|kasırga; storm|fırtına; lightning|şimşek; thunder|gök gürültüsü; drought|kuraklık; avalanche|çığ; landslide|heyelan; wildfire|orman yangını; disaster|felaket; damage|hasar; destroy|yıkmak; shelter|barınak; warning|uyarı; evacuate|tahliye etmek; victim|mağdur; first aid kit|ilk yardım çantası; heavy rain|şiddetli yağmur; strong wind|kuvvetli rüzgâr; tremor|sarsıntı; erupt|püskürmek; collapse|çökmek; prepare|hazırlanmak; nature|doğa; natural force|doğal güç") }
 ];
-
-// ===== 7, 6, 5. SINIF: Maarif Modeli (8 tema). Tema başlıkları MEB programından; kelimeler tema konularına göre derlenmiştir =====
 const UNITS7 = [
  { name: "Theme 1 – School Life & Education", words: P("extra-curricular activity|ders dışı etkinlik; competition|yarışma; winner|kazanan; prize|ödül; trophy|kupa; medal|madalya; team|takım; compete|yarışmak; join|katılmak; talent|yetenek; talent show|yetenek yarışması; exhibition|sergi; performance|gösteri; drama club|tiyatro kulübü; science fair|bilim fuarı; ceremony|tören; Republic Day|Cumhuriyet Bayramı; Sacrifice Feast|Kurban Bayramı") },
  { name: "Theme 2 – Classroom Life & Learning", words: P("tablet|tablet; laptop|dizüstü bilgisayar; interactive board|akıllı tahta; projector|projektör; headphones|kulaklık; website|web sitesi; online lesson|çevrimiçi ders; educational app|eğitici uygulama; search|aramak; download|indirmek; research|araştırma; practice|pratik yapmak; six hundred|altı yüz; nine hundred|dokuz yüz; one thousand|bin; sixtieth|altmışıncı; ninetieth|doksanıncı; hundredth|yüzüncü") },
@@ -154,7 +191,93 @@ const UNITS5 = [
 ];
 const GRADES = { "8": UNITS8, "7": UNITS7, "6": UNITS6, "5": UNITS5 };
 let UNITS = UNITS8;
-// ==========================================================================
+
+// ===== GÖRSEL HARİTASI (Zengin Emoji + Özel Vektör SVG) =====
+const SVG = {
+  archery: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#ef4444"/><circle cx="32" cy="32" r="18" fill="#fff"/><circle cx="32" cy="32" r="10" fill="#3b82f6"/><circle cx="32" cy="32" r="4" fill="#facc15"/><path d="M54 10L34 30" stroke="#78350f" stroke-width="4" stroke-linecap="round"/><polygon points="32,32 39,30 34,25" fill="#334155"/></svg>`,
+  strainer: `<svg viewBox="0 0 64 64"><path d="M12 24h40c0 14-9 24-20 24S12 38 12 24z" fill="#94a3b8" stroke="#475569" stroke-width="3"/><path d="M4 24h56" stroke="#334155" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="32" r="2" fill="#334155"/><circle cx="32" cy="32" r="2" fill="#334155"/><circle cx="40" cy="32" r="2" fill="#334155"/><circle cx="28" cy="39" r="2" fill="#334155"/><circle cx="36" cy="39" r="2" fill="#334155"/></svg>`,
+  knead: `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="42" rx="22" ry="12" fill="#fde68a" stroke="#d97706" stroke-width="3"/><path d="M18 34c-2-8 6-14 10-8m18 8c2-8-6-14-10-8" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="40" r="2" fill="#b45309"/><circle cx="38" cy="43" r="2" fill="#b45309"/></svg>`,
+  turnL: `<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="12" fill="#2563eb"/><path d="M42 48V28c0-4-3-7-7-7H22m0 0l9-9m-9 9l9 9" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  turnR: `<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="12" fill="#2563eb"/><path d="M22 48V28c0-4 3-7 7-7h13m0 0l-9-9m9 9l-9 9" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  straight: `<svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="12" fill="#16a34a"/><path d="M32 50V14m0 0l-11 11m11-11l11 11" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  nextTo: `<svg viewBox="0 0 64 64"><rect x="8" y="20" width="22" height="24" rx="4" fill="#94a3b8"/><circle cx="46" cy="32" r="11" fill="#ef4444"/></svg>`,
+  opposite: `<svg viewBox="0 0 64 64"><circle cx="14" cy="32" r="9" fill="#3b82f6"/><path d="M26 32h12m-8-4l-4 4 4 4m8-8l4 4-4 4" stroke="#f59e0b" stroke-width="3" fill="none"/><circle cx="50" cy="32" r="9" fill="#ef4444"/></svg>`,
+  between: `<svg viewBox="0 0 64 64"><rect x="6" y="20" width="14" height="24" rx="3" fill="#94a3b8"/><circle cx="32" cy="32" r="9" fill="#ef4444"/><rect x="44" y="20" width="14" height="24" rx="3" fill="#94a3b8"/></svg>`,
+  behind: `<svg viewBox="0 0 64 64"><circle cx="38" cy="24" r="11" fill="#ef4444"/><rect x="16" y="24" width="26" height="26" rx="5" fill="#64748b"/></svg>`,
+  gravity: `<svg viewBox="0 0 64 64"><circle cx="32" cy="18" r="10" fill="#ef4444"/><path d="M32 8c2-3 5-3 6-2" stroke="#16a34a" stroke-width="3" fill="none"/><path d="M32 32v20m-8-7l8 8 8-8" stroke="#7c3aed" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`,
+  orbit: `<svg viewBox="0 0 64 64"><ellipse cx="32" cy="32" rx="26" ry="12" transform="rotate(-20 32 32)" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 3"/><circle cx="32" cy="32" r="10" fill="#f59e0b"/><circle cx="54" cy="24" r="5" fill="#3b82f6"/></svg>`,
+  avalanche: `<svg viewBox="0 0 64 64"><polygon points="6,56 30,12 56,56" fill="#64748b"/><polygon points="30,12 20,30 28,28 32,33 38,27" fill="#fff"/><circle cx="44" cy="42" r="7" fill="#e2e8f0"/><circle cx="51" cy="50" r="6" fill="#fff"/><circle cx="36" cy="50" r="5" fill="#f8fafc"/></svg>`,
+  landslide: `<svg viewBox="0 0 64 64"><polygon points="6,56 26,14 58,56" fill="#78350f"/><polygon points="28,26 42,36 56,54 34,54" fill="#d97706"/><circle cx="48" cy="48" r="5" fill="#451a03"/></svg>`,
+  drought: `<svg viewBox="0 0 64 64"><circle cx="48" cy="16" r="9" fill="#f59e0b"/><path d="M6 42h52v14H6z" fill="#d97706"/><path d="M16 42l6 8-4 6m22-14l-5 7 6 7" stroke="#78350f" stroke-width="3" fill="none"/></svg>`,
+  num: n => `<svg viewBox="0 0 64 64"><rect x="4" y="12" width="56" height="40" rx="10" fill="#7c3aed"/><text x="32" y="39" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="800" font-size="${n.length>4?16:20}">${n}</text></svg>`
+};
+
+const VIS = {
+  // Unit 1
+  "close friend":"🧑‍🤝‍🧑","invite":"💌","invitation":"✉️","accept":"✅","refuse":"❌","apologize":"🙏","join":"🤝","trust":"🛡️","honest":"😇","jealous":"😒","generous":"🎁","loyal":"🐕","reliable":"🔒","stubborn":"🐐","caring":"🤗","arrogant":"😤","adventurous":"🧗","helpful":"🆘","self-centered":"🪞","secret":"🤫","celebrate":"🥳","opportunity":"🚪","excuse":"🤷","deadline":"⏰","enemy":"⚔️","share":"🍰","lie":"🤥","relationship":"💞","customer":"🛍️","waiter":"🤵",
+  // Unit 2
+  "teenager":"🧑","prefer":"⚖️","can’t stand":"😫","keen on":"😍","enjoy":"😊","dislike":"👎","often":"🔁","rarely":"🌘","usually":"📅","never":"🚫","sometimes":"🌗","regularly":"🗓️","camping":"⛺","trekking":"🥾","archery":SVG.archery,"skydiving":"🪂","snowboarding":"🏂","terrific":"🤩","ridiculous":"🤪","unbearable":"🤯","impressive":"✨","trendy":"🕶️","snob":"🧐","lazy":"🦥","energetic":"⚡","survey":"📋","folk":"🪕","jazz":"🎷","go to gym":"🏋️","surf the Internet":"🌐",
+  // Unit 3
+  "knead":SVG.knead,"mash":"🥔","roll":"🌯","pour":"🫗","bake":"🥧","peel":"🍌","spread":"🧈","slice":"🍞","fry":"🍳","boil":"🫕","drain":SVG.strainer,"mix":"🥣","add":"➕","chop":"🔪","grill":"🥩","squeeze":"🍋","cucumber":"🥒","onion":"🧅","garlic":"🧄","parsley":"🌿","flour":"🌾","sugar":"🍬","oil":"🫒","mixture":" batter".replace(" batter","🥣"),"recipe":"📖","ingredient":"🧺","spicy":"🌶️","salty":"🧂","sour":"🍋","sweet":"🧁","flavor":"😋","pan":"🍳","strainer":SVG.strainer,"pot":"🍲","step":"👣","serve":"🍽️",
+  // Unit 4
+  "hang on":"⏳","hang up":"📵","call back":"📲","leave a message":"📝","take a message":"🗒️","ring":"🔔","dial":"🔢","caller":"🗣️","call center":"🎧","bad line":"📶","engaged":"⛔","available":"🟢","appointment":"📆","urgent":"🚨","emergency":"🚑","make a complaint":"📢","customer service":"💁","put someone through":"🔀","keep in touch":"💬","communicate":"🗨️","text a message":"📱","restaurant reservation":"🍽️","return a product":"📦","under warranty":"📜","misunderstanding":"❓","invent":"💡","telegraph":"📠","smart phone":"📱",
+  // Unit 5
+  "account":"👤","attachment":"📎","browse":"🧭","browser":"🌐","download":"⬇️","upload":"⬆️","log in":"🔑","password":"🔐","connect":"🔗","connection":"📡","online":"🟢","offline":"⚫","comment":"💭","reply":"↩️","check notifications":"🔔","subscribe":"▶️","post":"🖼️","search engine":"🔍","website":"🕸️","e-mail":"📧","personal information":"🪪","safety rules":"🛡️","screen":"🖥️","delete":"🗑️","install":"📥","update":"🔄","subscriber":"👥",
+  // Unit 6
+  "adventure":"🗺️","brave":"🦁","courage":"💪","fear":"😱","danger":"⚠️","dangerous":"☠️","risk":"🎲","challenge":"🏔️","explore":"🧭","climb":"🧗","survive":"🏕️","rafting":"🚣","bungee jumping":"🌉","scuba diving":"🤿","hiking":"🥾","parachute":"🪂","equipment":"🎒","compass":"🧭","tent":"⛺","rope":"🪢","backpack":"🎒","helmet":"⛑️","life jacket":"🦺","trail":"🛤️","summit":"🏔️","expedition":"🚩","cave":"🕳️","safe":"🛡️",
+  // Unit 7
+  "tourism":"🧳","tourist attraction":"🗽","tour guide":"🚩","accommodation":"🏨","bed & breakfast hotel":"🛏️","all-inclusive hotel":"🏖️","guesthouse":"🏡","souvenir":"🪆","brochure":"📰","budget":"💰","journey":"🚂","trip":"🚌","abroad":"✈️","capital":"🏛️","island":"🏝️","castle":"🏰","palace":"🏯","mosque":"🕌","monument":"🗿","ancient":"🏺","historic site":"🏛️","cuisine":"🍲","hospitality":"🫖","tradition":"🏮","popular":"⭐","famous for":"🌟","unforgettable":"💖","worth seeing":"👀","must-see place":"📍","discover":"🔭","conquer":"👑","Ottoman Empire":"🕌","cruise holiday":"🚢",
+  // Unit 8
+  "chore":"🧹","do the laundry":"🧺","do the dishes":"🍽️","dry the dishes":"🧻","load the dishwasher":"🫧","make the bed":"🛏️","set the table":"🍴","take out the garbage":"🗑️","vacuum the house":"🧹","mop the floor":"🪣","iron the clothes":"👔","hang out the clothes":"👕","mow the lawn":"🌱","water the plants":"🪴","wash the car":"🚗","dust the shelves":"🪶","tidy up":"📦","do grocery shopping":"🛒","look after":"👶","feed":"🥣","responsibility":"📋","duty":"🎖️","fair":"⚖️","allowance":"💵","reward":"🏆","complain":"😒","obey":"🫡","take turns":"🔄","untidy":"🌪️","mess":"💥",
+  // Unit 9
+  "experiment":"🧪","laboratory":"🔬","scientist":"👩‍🔬","invention":"💡","research":"📚","microscope":"🔬","telescope":"🔭","planet":"🪐","gravity":SVG.gravity,"energy":"⚡","electricity":"🔌","magnet":"🧲","atom":"⚛️","chemical":"⚗️","gas":"💨","liquid":"💧","solid":"🧊","result":"📊","hypothesis":"🤔","observe":"👁️","measure":"📏","material":"🧱","force":"💥","battery":"🔋","machine":"⚙️","technology":"💻","solution":"🧩","prove":"✔️",
+  // Unit 10
+  "earthquake":"🏚️","flood":"🌊","volcano":"🌋","tornado":"🌪️","hurricane":"🌀","storm":"⛈️","lightning":"⚡","thunder":"🌩️","drought":SVG.drought,"avalanche":SVG.avalanche,"landslide":SVG.landslide,"wildfire":"🔥","disaster":"🆘","damage":"💔","destroy":"💣","shelter":"🛖","warning":"⚠️","evacuate":"🏃","victim":"🩹","first aid kit":"🧰","heavy rain":"🌧️","strong wind":"🌬️","tremor":"〰️","erupt":"🌋","collapse":"🏚️","prepare":"🎒","nature":"🌿","natural force":"🌪️",
+  // Grade 7
+  "extra-curricular activity":"🎭","competition":"🏁","winner":"🥇","prize":"🎁","trophy":"🏆","medal":"🏅","team":"👥","compete":"🏃","talent":"🌟","talent show":"🎤","exhibition":"🖼️","performance":"🎪","drama club":"🎭","science fair":"🔬","ceremony":"🎖️","Republic Day":"🇹🇷","Sacrifice Feast":"🐑",
+  "tablet":"📱","laptop":"💻","interactive board":"🖥️","projector":"📽️","headphones":"🎧","online lesson":"👩‍🏫","educational app":"📲","search":"🔎","practice":"✍️","six hundred":SVG.num("600"),"nine hundred":SVG.num("900"),"one thousand":SVG.num("1000"),"sixtieth":SVG.num("60th"),"ninetieth":SVG.num("90th"),"hundredth":SVG.num("100th"),
+  "stomach":"🫃","back":"🧍","neck":"🧣","throat":"🗣️","chest":"🫁","tooth":"🦷","headache":"🤕","stomachache":"🤢","toothache":"🦷","sore throat":"🤒","fever":"🌡️","cough":"🤧","flu":"😷","medicine":"💊","ill":"🤒","get well":"💐","healthy":"🥗","exercise":"🏃","vitamin":"🍊","screen time":"📵","addicted":"📱",
+  "football":"⚽","basketball":"🏀","volleyball":"🏐","novel":"📕","poem":"📜","comic book":"💬","action film":"💥","comedy":"😂","documentary":"🎬","classical music":"🎻","guitar":"🎸","cook":"👨‍🍳","generation gap":"👴","argue":"🗯️","understand":"💡","respect":"🙇","compromise":"🤝","advice":"🗣️",
+  "public service":"🏛️","fire station":"🚒","police":"🚓","town hall":"🏢","library":"📚","health center":"🏥","garbage truck":"🚛","street lamp":"🏮","crowded":"👨‍👩‍👧‍👦","quiet":"🤫","noisy":"🔊","modern":"🏙️","historical":"🏛️","coastal city":"🏖️","industrial city":"🏭","village":"🏡","neighbour":"🏘️",
+  "London":"🇬🇧","Rome":"🇮🇹","Eiffel Tower":"🗼","Big Ben":"🕰️","Colosseum":"🏟️","Statue of Liberty":"🗽","Great Wall":"🧱","landmark":"📍","famous place":"📸","Olympic Games":"🏅","World Cup":"🏆","stadium":"🏟️","tournament":"🎯","sightseeing":"🚌","activity":"🎪","visit":"🧳",
+  "wild animal":"🐆","endangered":"🐼","extinct":"🦕","habitat":"🌲","hunt":"🏹","natural resource":"🌍","coal":"🪨","oil":"🛢️","wind":"🌬️","solar energy":"☀️","forest":"🌲","protect":"🛡️","save":"🛟","sustainable":"♻️","renewable":"🌱","reduce":"📉","reuse":"🔄","waste":"🗑️",
+  "space technology":"🛰️","satellite":"🛰️","spaceship":"🚀","space station":"🛸","astronaut":"👨‍🚀","mission":"🎯","launch":"🚀","robot":"🤖","artificial intelligence":"🧠","self-driving car":"🚘","smart home":"🏠","predict":"🔮","in the future":"⏳","maybe":"🤷","probably":"👍",
+  // Grade 6
+  "principal":"🧑‍💼","vice principal":"👔","student council":"🗳️","class president":"🎖️","flag ceremony":"🇹🇷","break time":"🔔","timetable":"📅","lesson":"📖","attend":"🙋","arrive":"🏫","be late":"⏰","national day":"🇹🇷","Victory Day":"🎖️","Children’s Day":"🎈",
+  "daily routine":"⏰","study":"📚","revise":"🔁","homework":"📝","exam":"📄","project":"📊","group work":"👥","presentation":"📽️","discuss":"💬","solve":"🧩","check":"☑️","two hundred":SVG.num("200"),"three hundred":SVG.num("300"),"five hundred":SVG.num("500"),"tenth":SVG.num("10th"),"twentieth":SVG.num("20th"),"thirtieth":SVG.num("30th"),"fiftieth":SVG.num("50th"),
+  "shoulder":"💪","arm":"💪","finger":"☝️","knee":"🦵","foot":"🦶","tall":"🦒","short":"🐁","slim":"🧍","curly hair":"👩‍🦱","straight hair":"👩","blond":"👱","shirt":"👔","jacket":"🧥","trousers":"👖","dress":"👗","boots":"👢","scarf":"🧣","friendly":"😊","shy":"😳","kind":"💝","hard-working":"🐝",
+  "doctor":"🩺","nurse":"👩‍⚕️","engineer":"👷","farmer":"👨‍🌾","pilot":"👨‍✈️","chef":"👨‍🍳","dentist":"🦷","police officer":"👮","firefighter":"🧑‍🚒","hospital":"🏥","factory":"🏭","office":"🏢","farm":"🚜","flat":"🏢","villa":"🏡","detached house":"🏠","village house":"🛖","floor":"🪜",
+  "festival":"🎪","concert":"🎵","fair":"🎡","parade":"🎺","market":"🏪","event":"🎟️","bus":"🚌","metro":"🚇","tram":"🚊","taxi":"🚕","ferry":"⛴️","train":"🚆","minibus":"🚐","bicycle":"🚲","traffic":"🚦","traffic light":"🚦","passenger":"🧳","ticket":"🎫","station":"🚉","airport":"🛫",
+  "Germany":"🇩🇪","England":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","France":"🇫🇷","Japan":"🇯🇵","Italy":"🇮🇹","Spain":"🇪🇸","Turkish":"🇹🇷","German":"🇩🇪","French":"🇫🇷","Japanese":"🇯🇵","Italian":"🇮🇹","Spanish":"🇪🇸","language":"🗣️","sushi":"🍣","paella":"🥘","baklava":"🍯","carnival":"🎭","culture":"🏺",
+  "fishing":"🎣","picnic":"🧺","pollution":"🏭","air pollution":"🌫️","water pollution":"🛢️","global warming":"🌡️","deforestation":"🪓","litter":"🚮","recycle":"♻️","save energy":"💡","plant trees":"🌳","environment":"🌍","harm":"⚠️",
+  "Mercury":"☿️","Venus":"♀️","Jupiter":"🪐","Saturn":"🪐","Neptune":"🔵","Sun":"☀️","Moon":"🌙","star":"⭐","galaxy":"🌌","space":"🌌","rocket":"🚀","future":"🔮","life":"🌱",
+  // Grade 5
+  "teacher":"👩‍🏫","classmate":"🧑‍🎓","librarian":"📚","canteen":"🥪","playground":"🛝","gym":"🏀","rule":"📜","club":"🎨","country":"🗺️","flag":"🚩","April 23rd":"🎈",
+  "pencil":"✏️","eraser":"🧽","ruler":"📏","notebook":"📓","board":"📋","desk":"🪑","bag":"🎒","map":"🗺️","open":"📖","close":"📕","listen":"👂","write":"✍️","raise your hand":"🙋","Math":"➗","Science":"🔬","English":"🇬🇧","Art":"🎨","Music":"🎵","PE":"⚽",
+  "name":"🪪","age":"🎂","hobby":"🎨","wake up":"⏰","get up":"🛏️","have breakfast":"🥞","brush teeth":"🪥","go to school":"🏫","do homework":"📝","go to bed":"😴","like":"❤️","can":"💪","swim":"🏊","draw":"🖌️","play chess":"♟️","read a book":"📖","favorite":"⭐",
+  "mother":"👩","father":"👨","sister":"👧","brother":"👦","grandmother":"👵","grandfather":"👴","uncle":"👨","aunt":"👩","cousin":"🧑","parents":"👨‍👩‍👧","home":"🏠","living room":"🛋️","kitchen":"🍳","bedroom":"🛏️","bathroom":"🛁","garden":"🌻","sofa":"🛋️","table":"🪑","lamp":"💡","clean":"🧼",
+  "bank":"🏦","post office":"🏤","pharmacy":"💊","bakery":"🥖","museum":"🏛️","park":"🌳","police station":"🚓","cinema":"🎬","bus stop":"🚏","street":"🛣️","turn left":SVG.turnL,"turn right":SVG.turnR,"go straight":SVG.straight,"next to":SVG.nextTo,"opposite":SVG.opposite,"between":SVG.between,"behind":SVG.behind,
+  "bread":"🍞","rice":"🍚","cheese":"🧀","egg":"🥚","meat":"🥩","fish":"🐟","vegetable":"🥦","fruit":"🍎","juice":"🧃","water":"💧","menu":"📋","order":"🛎️","bill":"🧾","would like":"🙏","some":"🤏","a lot of":"🧺","religious day":"🕌","celebration":"🎉",
+  "lion":"🦁","elephant":"🐘","tiger":"🐯","giraffe":"🦒","monkey":"🐒","bear":"🐻","wolf":"🐺","fox":"🦊","eagle":"🦅","snake":"🐍","dolphin":"🐬","penguin":"🐧","desert":"🏜️","ocean":"🌊","wild":"🐾","fast":"🐆","slow":"🐢","strong":"🦍",
+  "Earth":"🌍","continent":"🗺️","sea":"🌊","climate":"🌦️","season":"🍂","spring":"🌸","summer":"☀️","autumn":"🍁","winter":"❄️","mountain":"⛰️","river":"🏞️","holiday":"🏖️","beach":"🏖️","hotel":"🏨","travel":"✈️","plan":"🗓️","suitcase":"🧳"
+};
+const visHTML = w => {
+  const v = VIS[w] || "✨";
+  return v.startsWith("<svg") ? v : `<span class="em">${v}</span>`;
+};
+
+// ===== SESLİ TELAFFUZ (Web Speech API) =====
+let soundOn = true;
+function speak(text){
+  if(!soundOn || !("speechSynthesis" in window)) return;
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
 
 const $ = id => document.getElementById(id);
 const COLORS = ["#e11d48","#ea580c","#16a34a","#0891b2","#2563eb","#7c3aed","#c026d3","#db2777","#0d9488","#65a30d"];
@@ -163,52 +286,82 @@ const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math
 let cur = "0";
 const words = () => cur==="all" ? UNITS.flatMap(u=>u.words) : UNITS[+cur].words;
 
+$("sndToggle").onclick = () => {
+  soundOn = !soundOn;
+  $("sndToggle").textContent = soundOn ? "🔊 Ses: Açık" : "🔇 Ses: Kapalı";
+  if(soundOn) speak("Ready!");
+};
+
 function buildUnits(){
   const sel=$("unit"); sel.innerHTML="";
   UNITS.forEach((u,i)=>{const o=document.createElement("option");o.value=i;o.textContent=u.name+" ("+u.words.length+")";sel.appendChild(o)});
   const a=document.createElement("option");a.value="all";a.textContent="🌈 Tüm üniteler karışık";sel.appendChild(a);
   cur="0"; sel.value="0";
 }
-$("unit").onchange = e => { cur = e.target.value; loadUnit(); resetGame(); };
+$("unit").onchange = e => { cur = e.target.value; loadUnit(); resetGame(); resetPic(); };
 function setGrade(g){
   UNITS = GRADES[g];
   document.querySelectorAll("#grades button").forEach(b=>b.classList.toggle("on",b.dataset.g===g));
   $("pick").classList.add("hide"); $("app").classList.remove("hide");
-  buildUnits(); loadUnit(); resetGame(); tab("learn");
+  buildUnits(); loadUnit(); resetGame(); resetPic(); tab("learn");
 }
 ["8","7","6","5"].forEach(g=>{const b=document.createElement("button");b.dataset.g=g;b.textContent=g+". Sınıf";b.onclick=()=>setGrade(g);$("grades").appendChild(b)});
 
 /* ---------- ÖĞREN ---------- */
 let deck=[], idx=0, flipped=false, enToTr=true;
 function loadUnit(){ deck = words().slice(); idx=0; flipped=false; renderCard();
-  $("list").innerHTML = words().map(w=>"<div class='item'><span>"+w[0]+"</span><span>"+w[1]+"</span></div>").join(""); }
+  $("list").innerHTML = words().map(w=>
+    `<div class='item'><span class='item-l'><span class='item-vis'>${visHTML(w[0])}</span>${w[0]}</span><span class='item-r'><span>${w[1]}</span><button class='mini-spk' data-w="${w[0].replace(/"/g,'&quot;')}" aria-label='Dinle'>🔊</button></span></div>`
+  ).join("");
+}
+$("list").addEventListener("click", e => {
+  const b = e.target.closest(".mini-spk");
+  if(b) speak(b.dataset.w);
+});
 function renderCard(){
   const w=deck[idx], f=enToTr?w[0]:w[1], b=enToTr?w[1]:w[0];
   $("flash").style.background = flipped ? "linear-gradient(135deg,#16a34a,#0d9488)" : "linear-gradient(135deg,#7c3aed,#db2777)";
-  $("flash").innerHTML = "<div>"+(flipped?b:f)+"<small>"+(flipped?"cevap":"çevirmek için dokun")+"</small></div>";
+  $("flash").innerHTML = `<button class="speak-fab" id="cardSpk" aria-label="Dinle">🔊</button><div><div class="f-vis">${visHTML(w[0])}</div>${flipped?b:f}<small>${flipped?"cevap":"çevirmek için dokun"}</small></div>`;
   $("cnt").textContent = (idx+1)+" / "+deck.length;
 }
-$("flash").onclick=()=>{flipped=!flipped;renderCard()};
-$("next").onclick=()=>{idx=(idx+1)%deck.length;flipped=false;renderCard()};
-$("prev").onclick=()=>{idx=(idx-1+deck.length)%deck.length;flipped=false;renderCard()};
+$("flash").onclick = e => {
+  if(e.target.closest("#cardSpk")){ speak(deck[idx][0]); return; }
+  flipped=!flipped; renderCard();
+  if((enToTr && !flipped) || (!enToTr && flipped)) speak(deck[idx][0]);
+};
+$("next").onclick=()=>{idx=(idx+1)%deck.length;flipped=false;renderCard();if(enToTr)speak(deck[idx][0])};
+$("prev").onclick=()=>{idx=(idx-1+deck.length)%deck.length;flipped=false;renderCard();if(enToTr)speak(deck[idx][0])};
 $("shuf").onclick=()=>{deck=shuffle(deck);idx=0;flipped=false;renderCard()};
 $("dir").onclick=()=>{enToTr=!enToTr;$("dir").textContent=enToTr?"EN → TR":"TR → EN";flipped=false;renderCard()};
 
 function tab(w){
-  $("learn").classList.toggle("hide",w!=="learn"); $("game").classList.toggle("hide",w!=="game");
-  $("tLearn").classList.toggle("on",w==="learn"); $("tGame").classList.toggle("on",w==="game");
+  $("learn").classList.toggle("hide",w!=="learn");
+  $("game").classList.toggle("hide",w!=="game");
+  $("picGame").classList.toggle("hide",w!=="pic");
+  $("tLearn").classList.toggle("on",w==="learn");
+  $("tGame").classList.toggle("on",w==="game");
+  $("tPic").classList.toggle("on",w==="pic");
   if(w!=="game") resetGame();
+  if(w!=="pic") resetPic();
 }
-$("tLearn").onclick=()=>tab("learn"); $("tGame").onclick=()=>tab("game");
+$("tLearn").onclick=()=>tab("learn");
+$("tGame").onclick=()=>tab("game");
+$("tPic").onclick=()=>tab("pic");
 
-/* ---------- EŞLEŞTİR ---------- */
+function floatText(el,txt){
+  const r=el.getBoundingClientRect(), f=document.createElement("div");
+  f.className="float"; f.textContent=txt; f.style.left=(r.left+r.width/2-20)+"px"; f.style.top=r.top+"px";
+  document.body.appendChild(f); setTimeout(()=>f.remove(),800);
+}
+const fmt = s => Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+
+/* ---------- 1. OYUN: EŞLEŞTİR (TR - EN) ---------- */
 let trLeft=true, G=null, timer=0;
 $("swap").onclick=()=>{trLeft=!trLeft;$("swap").textContent=trLeft?"Solda: Türkçe · Sağda: İngilizce":"Solda: İngilizce · Sağda: Türkçe"};
 $("go").onclick=startGame;
 
 function resetGame(){ clearInterval(timer); G=null; $("start").classList.remove("hide"); $("play").classList.add("hide"); $("end").classList.add("hide"); }
-const fmt = s => Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
-const tile = (p,side) => ({id:p.id, text:(side==="L")===trLeft ? p.tr : p.en, color:rnd(COLORS), fresh:true});
+const tile = (p,side) => ({id:p.id, text:(side==="L")===trLeft ? p.tr : p.en, isEn:(side==="L")!==trLeft, color:rnd(COLORS), fresh:true});
 
 function startGame(){
   const all = words().map((w,i)=>({id:i,en:w[0],tr:w[1]}));
@@ -236,17 +389,13 @@ function render(){
     });
   });
 }
-function floatText(el,txt){
-  const r=el.getBoundingClientRect(), f=document.createElement("div");
-  f.className="float"; f.textContent=txt; f.style.left=(r.left+r.width/2-20)+"px"; f.style.top=r.top+"px";
-  document.body.appendChild(f); setTimeout(()=>f.remove(),800);
-}
 $("play").addEventListener("click",e=>{
   const b=e.target.closest(".tile"); if(!b||!G||G.busy||b.classList.contains("empty")) return;
   const s=b.dataset.s, i=+b.dataset.i;
+  if(G[s][i] && G[s][i].isEn) speak(G[s][i].text);
   G["sel"+s] = G["sel"+s]===i ? -1 : i;
   if(G.selL<0 || G.selR<0){ render(); return; }
-  const li=G.selL, ri=G.selR, eL=$("cL").children[li], eR=$("cR").children[ri];
+  const li=G.selL, ri=G.selR;
   G.busy=true; render();
   const nL=$("cL").children[li], nR=$("cR").children[ri];
   if(G.L[li].id===G.R[ri].id){
@@ -274,6 +423,75 @@ function finish(){
     "<button class='primary' id='again'>Tekrar oyna</button>";
   $("again").onclick=startGame;
   G=null;
+}
+
+/* ---------- 2. OYUN: RESİM PATLAT (GÖRSEL - EN + SES) ---------- */
+let PG=null, pTimer=0;
+$("pGo").onclick=startPic;
+function resetPic(){ clearInterval(pTimer); PG=null; $("pStart").classList.remove("hide"); $("pPlay").classList.add("hide"); $("pEnd").classList.add("hide"); }
+const pTile = (p,side) => ({id:p.id, en:p.en, html:side==="L" ? visHTML(p.en) : p.en, color:rnd(COLORS), fresh:true});
+
+function startPic(){
+  const all = words().map((w,i)=>({id:i,en:w[0],tr:w[1]}));
+  const queue = shuffle(all), n = Math.min(4,all.length), first = queue.splice(0,n);
+  PG = { queue, L:first.map(p=>pTile(p,"L")), R:shuffle(first).map(p=>pTile(p,"R")), selL:-1, selR:-1,
+         score:0, combo:0, best:0, mistakes:0, matched:0, total:all.length, busy:false, sec:0 };
+  $("pStart").classList.add("hide"); $("pEnd").classList.add("hide"); $("pPlay").classList.remove("hide");
+  clearInterval(pTimer); pTimer=setInterval(()=>{ if(PG){PG.sec++;$("pTime").textContent=fmt(PG.sec)} },1000);
+  pHud(); pRender();
+}
+function pHud(){
+  $("pScore").textContent=PG.score; $("pCombo").textContent="x"+PG.combo; $("pTime").textContent=fmt(PG.sec);
+  $("pProg").style.width=(PG.matched/PG.total*100)+"%";
+}
+function pRender(){
+  ["L","R"].forEach(s=>{
+    const col=$("p"+s); col.innerHTML="";
+    PG[s].forEach((t,i)=>{
+      const b=document.createElement("button");
+      if(!t){ b.className="tile empty"; col.appendChild(b); return; }
+      b.className="tile"+(s==="L"?" pic":"")+(PG["sel"+s]===i?" sel":"")+(t.fresh?" in":"");
+      b.style.setProperty("--c",t.color);
+      if(s==="L") b.innerHTML=t.html; else b.textContent=t.html;
+      b.dataset.s=s; b.dataset.i=i;
+      t.fresh=false; col.appendChild(b);
+    });
+  });
+}
+$("pPlay").addEventListener("click",e=>{
+  const b=e.target.closest(".tile"); if(!b||!PG||PG.busy||b.classList.contains("empty")) return;
+  const s=b.dataset.s, i=+b.dataset.i;
+  if(s==="R" && PG.R[i]) speak(PG.R[i].en);
+  PG["sel"+s] = PG["sel"+s]===i ? -1 : i;
+  if(PG.selL<0 || PG.selR<0){ pRender(); return; }
+  const li=PG.selL, ri=PG.selR;
+  PG.busy=true; pRender();
+  const nL=$("pL").children[li], nR=$("pR").children[ri];
+  if(PG.L[li].id===PG.R[ri].id){
+    nL.classList.add("pop"); nR.classList.add("pop");
+    const gain=10+Math.min(PG.combo,5)*2; PG.score+=gain; PG.combo++; PG.best=Math.max(PG.best,PG.combo); PG.matched++;
+    floatText(nL,"+"+gain); pHud();
+    setTimeout(()=>{
+      const p=PG.queue.shift();
+      PG.L[li]=p?pTile(p,"L"):null; PG.R[ri]=p?pTile(p,"R"):null;
+      PG.selL=PG.selR=-1; PG.busy=false; pRender();
+      if(PG.matched===PG.total) pFinish();
+    },350);
+  } else {
+    nL.classList.add("shake"); nR.classList.add("shake");
+    PG.combo=0; PG.mistakes++; PG.score=Math.max(0,PG.score-3); pHud();
+    setTimeout(()=>{ PG.selL=PG.selR=-1; PG.busy=false; pRender(); },380);
+  }
+});
+function pFinish(){
+  clearInterval(pTimer);
+  const stars = PG.mistakes<=PG.total*0.1?3 : PG.mistakes<=PG.total*0.4?2 : 1;
+  $("pPlay").classList.add("hide"); $("pEnd").classList.remove("hide");
+  $("pEnd").innerHTML = "<div class='stars'>"+"⭐".repeat(stars)+"☆".repeat(3-stars)+"</div><h2>Süper!</h2>"+
+    "<p>Puan: <b>"+PG.score+"</b> · Süre: <b>"+fmt(PG.sec)+"</b><br>En uzun kombo: <b>x"+PG.best+"</b> · Hata: <b>"+PG.mistakes+"</b></p>"+
+    "<button class='primary' id='pAgain'>Tekrar oyna</button>";
+  $("pAgain").onclick=startPic;
+  PG=null;
 }
 loadUnit();
 </script>
