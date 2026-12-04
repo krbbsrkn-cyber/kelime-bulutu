@@ -267,6 +267,30 @@ button.primary{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;bor
 .qz-exp{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--key-bg);color:var(--key-tx);font-size:.88rem;line-height:1.45;font-weight:600}
 .qz-foot{display:flex;justify-content:flex-end;margin-top:12px}
 
+
+/* ===== SARMAL DENEMELER (TÜM SINIFLAR) ===== */
+.qz-spiral-box{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line);text-align:left}
+.qz-spiral-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.qz-spiral-head h3{margin:0;font-size:1.02rem;color:var(--accent)}
+.qz-spiral-sub{font-size:.82rem;color:var(--muted);margin:0 0 10px}
+.qz-spiral-len{display:flex;gap:6px}
+.qz-spiral-len button{padding:4px 10px;font-size:.78rem;border-radius:99px}
+.qz-spiral-len button.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.qz-spiral-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}
+.qz-sp-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:14px;background:var(--bg);border:2px solid var(--line);text-align:left;transition:border-color .15s,transform .1s}
+.qz-sp-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.qz-sp-btn.rec{border-color:var(--accent);background:var(--soft)}
+.qz-sp-btn b{font-size:.9rem;color:var(--text)}
+.qz-sp-btn span{font-size:.74rem;color:var(--muted);font-weight:600}
+.qz-u-report{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;text-align:left}
+.qz-u-report h4{margin:0 0 8px;font-size:.9rem;color:var(--accent)}
+.qz-u-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 2px;border-bottom:1px solid var(--line);font-size:.84rem}
+.qz-u-row:last-child{border:0}
+.qz-u-badge{padding:2px 8px;border-radius:99px;font-weight:800;font-size:.76rem}
+.qz-u-badge.good{background:var(--syn-bg);color:var(--syn-tx)}
+.qz-u-badge.mid{background:var(--hl-sent);color:#92400e}
+.qz-u-badge.bad{background:var(--ant-bg);color:var(--ant-tx)}
+
 </style>
 </head>
 <body>
@@ -437,6 +461,7 @@ button.primary{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;bor
         <button class="primary" id="qzGoAll">🚀 Tüm Soruları Çöz</button>
         <button id="qzGo10">⚡ 10 Karışık Soru</button>
       </div>
+      <div id="qzSpiralWrap" class="qz-spiral-box"></div>
     </div>
     <div id="qzPlay" class="hide">
       <div class="hud">
@@ -4312,42 +4337,171 @@ function gpFinish(){
   GG = null;
 }
 
-/* ---------- 6. SEKME: LGS TESTİ (SORU BANKASI) ---------- */
+/* ---------- 6. SEKME: TESTLER & SARMAL DENEMELER (TÜM SINIFLAR) ---------- */
 let QZ = null;
-function getUnitQuestions(){
-  const gQ = window.QUESTIONS && window.QUESTIONS[curGrade];
-  if(!gQ) return [];
-  if(cur === "all") return Object.values(gQ).flat();
-  return gQ[String(cur)] || gQ[+cur] || [];
+let spiralLen = 10; // Varsayılan sarmal deneme soru sayısı (10: LGS formatı, 20: Kapsamlı)
+
+function buildPrimaryUnitQuestions(uIdx){
+  const u = UNITS[uIdx];
+  if(!u || !u.words || !u.words.length) return [];
+  const allGradeWords = UNITS.flatMap(x => x.words || []);
+  const qs = [];
+  u.words.forEach((w, wi) => {
+    const en = w[0], tr = w[1];
+    // Çeldiricileri önce aynı üniteden, yetmezse sınıf havuzundan al
+    const samePool = u.words.filter(x => x[0] !== en && x[1] !== tr);
+    const fallbackPool = allGradeWords.filter(x => x[0] !== en && x[1] !== tr);
+    const dPool = samePool.length >= 3 ? samePool : fallbackPool;
+    const distractors = shuffle(dPool).slice(0, 3);
+    if(distractors.length < 3) return;
+    const askTr = (wi % 2 === 0);
+    if(askTr){
+      const optsRaw = shuffle([{t: tr, ok: true}, ...distractors.map(d => ({t: d[1], ok: false}))]);
+      qs.push({
+        tag: "Kelime",
+        q: `"${en}" kelimesinin Türkçe anlamı hangisidir?`,
+        opts: optsRaw.map(o => o.t),
+        ans: optsRaw.findIndex(o => o.ok),
+        exp: `${en} = ${tr}`,
+        _uIdx: uIdx,
+        _uShort: `Ünite ${uIdx + 1}`
+      });
+    } else {
+      const optsRaw = shuffle([{t: en, ok: true}, ...distractors.map(d => ({t: d[0], ok: false}))]);
+      qs.push({
+        tag: "İngilizce Karşılık",
+        q: `"${tr}" ifadesinin İngilizce karşılığı hangisidir?`,
+        opts: optsRaw.map(o => o.t),
+        ans: optsRaw.findIndex(o => o.ok),
+        exp: `${tr} = ${en}`,
+        _uIdx: uIdx,
+        _uShort: `Ünite ${uIdx + 1}`
+      });
+    }
+  });
+  return qs;
 }
+
+function getQuestionsForUnit(uIdx){
+  const gQ = window.QUESTIONS && window.QUESTIONS[curGrade];
+  const raw = gQ ? (gQ[String(uIdx)] || gQ[+uIdx] || []) : [];
+  if(raw.length){
+    return raw.map(q => ({ ...q, _uIdx: uIdx, _uShort: `Ünite ${uIdx + 1}` }));
+  }
+  return buildPrimaryUnitQuestions(uIdx);
+}
+
+function getUnitQuestions(){
+  if(cur === "all"){
+    let all = [];
+    for(let i = 0; i < UNITS.length; i++) all = all.concat(getQuestionsForUnit(i));
+    return all;
+  }
+  return getQuestionsForUnit(+cur);
+}
+
+function buildSpiralPool(upToIdx, totalQ){
+  const unitCount = upToIdx + 1;
+  const pools = [];
+  for(let i = 0; i <= upToIdx; i++){
+    pools.push(shuffle(getQuestionsForUnit(i)));
+  }
+  const picked = [];
+  // Her üniteden dengeli (round-robin) soru seç
+  let safety = 0;
+  while(picked.length < totalQ && safety < 500){
+    safety++;
+    let addedAny = false;
+    for(let i = 0; i < unitCount && picked.length < totalQ; i++){
+      if(pools[i].length){
+        picked.push(pools[i].pop());
+        addedAny = true;
+      }
+    }
+    if(!addedAny) break;
+  }
+  return shuffle(picked);
+}
+
+function renderSpiralPanel(){
+  const wrap = $("qzSpiralWrap");
+  if(!wrap) return;
+  const totalUnits = UNITS.length;
+  if(totalUnits < 2){ wrap.innerHTML = ""; return; }
+  const recIdx = (cur === "all") ? (totalUnits - 1) : Math.max(1, +cur);
+  const items = [];
+  for(let u = 1; u < totalUnits; u++){
+    const isFull = (u === totalUnits - 1);
+    const isRec = (u === recIdx);
+    const title = isFull ? `🏆 Genel Sarmal (1–${u + 1})` : `🌀 Sarmal ${u} (Ünite 1–${u + 1})`;
+    const sub = isRec ? "⭐ Seçili üniteye kadar" : `İlk ${u + 1} üniteden dengeli`;
+    items.push(`<button class="qz-sp-btn ${isRec ? "rec" : ""}" data-spu="${u}"><b>${title}</b><span>${sub}</span></button>`);
+  }
+  wrap.innerHTML = `
+    <div class="qz-spiral-head">
+      <h3>🌀 Sarmal Denemeler (${curGrade}. Sınıf)</h3>
+      <div class="qz-spiral-len">
+        <button id="spLen10" class="${spiralLen === 10 ? "on" : ""}">10 Soru${curGrade === "8" ? " (LGS)" : ""}</button>
+        <button id="spLen20" class="${spiralLen === 20 ? "on" : ""}">20 Soru</button>
+      </div>
+    </div>
+    <p class="qz-spiral-sub">1. üniteden seçtiğin üniteye kadar tüm konuları dengeli şekilde tarayan sarmal denemeler:</p>
+    <div class="qz-spiral-grid">${items.join("")}</div>
+  `;
+  $("spLen10").onclick = () => { spiralLen = 10; renderSpiralPanel(); };
+  $("spLen20").onclick = () => { spiralLen = 20; renderSpiralPanel(); };
+  wrap.querySelectorAll(".qz-sp-btn").forEach(btn => {
+    btn.onclick = () => {
+      const upTo = +btn.dataset.spu;
+      const pool = buildSpiralPool(upTo, spiralLen);
+      const label = (upTo === totalUnits - 1)
+        ? `Genel Sarmal Deneme (Ünite 1–${upTo + 1})`
+        : `Sarmal Deneme ${upTo} (Ünite 1–${upTo + 1})`;
+      startQuiz(null, pool, { isSpiral: true, upTo, label });
+    };
+  });
+}
+
 function resetQuiz(){
   QZ = null;
   if(!$("qzStart")) return;
   $("qzStart").classList.remove("hide");
   $("qzPlay").classList.add("hide");
   $("qzEnd").classList.add("hide");
-  if($("qzTitle")) $("qzTitle").textContent = curGrade === "8" ? "📝 LGS Testi" : `📝 ${curGrade}. Sınıf Testi`;
+  if($("qzTitle")) $("qzTitle").textContent = curGrade === "8" ? "📝 LGS Testleri & Sarmal Denemeler" : `📝 ${curGrade}. Sınıf Testleri & Sarmal Denemeler`;
   const list = getUnitQuestions();
   if(!list.length){
-    $("qzStartDesc").innerHTML = `✨ <b>${curGrade}. Sınıf</b> için test soruları yakında eklenecek.<br><small>Şu an <b>5, 6, 7 ve 8. sınıflarda</b> tüm ünitelerde toplam 720 soru aktif!</small>`;
+    $("qzStartDesc").innerHTML = `✨ <b>${curGrade}. Sınıf</b> için soru bulunamadı.`;
     $("qzBtns").classList.add("hide");
   } else {
     const uName = cur === "all" ? "Tüm Üniteler Karışık" : UNITS[+cur].name;
-    $("qzStartDesc").innerHTML = `<b>${escapeHtml(uName)}</b> için <b>${list.length}</b> adet MEB müfredatına uygun soru hazır!`;
+    $("qzStartDesc").innerHTML = `<b>${escapeHtml(uName)}</b> için <b>${list.length}</b> adet soru hazır!`;
     $("qzBtns").classList.remove("hide");
     $("qzGoAll").textContent = cur === "all" ? "🚀 20 Karışık Soru" : `🚀 Tüm Soruları Çöz (${list.length})`;
   }
+  renderSpiralPanel();
 }
-function startQuiz(limit, customList=null){
+
+function startQuiz(limit, customList=null, meta=null){
   let pool = customList ? customList.slice() : shuffle(getUnitQuestions());
   if(!pool.length) return;
   if(limit && pool.length > limit) pool = pool.slice(0, limit);
-  QZ = { list: pool, idx: 0, ok: 0, bad: 0, wrongItems: [], answered: false };
+  QZ = {
+    list: pool,
+    idx: 0,
+    ok: 0,
+    bad: 0,
+    wrongItems: [],
+    answered: false,
+    meta: meta || { isSpiral: false, label: cur === "all" ? "Karışık Test" : UNITS[+cur].name },
+    unitStats: {}
+  };
   $("qzStart").classList.add("hide");
   $("qzEnd").classList.add("hide");
   $("qzPlay").classList.remove("hide");
   renderQuizQ();
 }
+
 function renderQuizQ(){
   if(!QZ) return;
   const item = QZ.list[QZ.idx];
@@ -4360,9 +4514,10 @@ function renderQuizQ(){
   const optsHtml = item.opts.map((o, i) =>
     `<button class="qz-opt" data-qi="${i}"><span class="qz-let">${lets[i]}</span><span>${escapeHtml(o)}</span></button>`
   ).join("");
+  const unitBadge = (QZ.meta && QZ.meta.isSpiral && item._uShort) ? `${item._uShort} · ` : "";
   $("qzCard").innerHTML = `
     <div class="qz-top">
-      <span class="qz-tag">📌 ${escapeHtml(item.tag || "LGS Soru")}</span>
+      <span class="qz-tag">📌 ${escapeHtml(unitBadge + (item.tag || "Soru"))}</span>
       <span class="qz-num">Soru ${QZ.idx + 1} / ${total}</span>
     </div>
     ${item.box ? `<div class="qz-box">${item.box}</div>` : ""}
@@ -4378,6 +4533,7 @@ function renderQuizQ(){
     else renderQuizQ();
   };
 }
+
 $("qzCard").addEventListener("click", e => {
   const btn = e.target.closest(".qz-opt");
   if(!btn || !QZ || QZ.answered) return;
@@ -4390,8 +4546,14 @@ $("qzCard").addEventListener("click", e => {
     if(i === item.ans) b.classList.add("correct");
     else if(i === chosen) b.classList.add("wrong");
   });
+  const uKey = item._uIdx != null ? item._uIdx : -1;
+  if(uKey >= 0){
+    if(!QZ.unitStats[uKey]) QZ.unitStats[uKey] = { ok: 0, total: 0 };
+    QZ.unitStats[uKey].total++;
+  }
   if(chosen === item.ans){
     QZ.ok++;
+    if(uKey >= 0) QZ.unitStats[uKey].ok++;
     gpBeep("pop", 4);
   } else {
     QZ.bad++;
@@ -4405,26 +4567,54 @@ $("qzCard").addEventListener("click", e => {
   }
   $("qzNext").classList.remove("hide");
 });
+
 function finishQuiz(){
   gpBeep("win");
-  wcTrack("test_bitti", { sinif: curGrade, dogru: QZ.ok, yanlis: QZ.bad });
+  const isSp = !!(QZ.meta && QZ.meta.isSpiral);
+  wcTrack(isSp ? "sarmal_deneme_bitti" : "test_bitti", { sinif: curGrade, dogru: QZ.ok, yanlis: QZ.bad, baslik: QZ.meta ? QZ.meta.label : "" });
   const total = QZ.list.length;
   const pct = Math.round((QZ.ok / total) * 100);
   const stars = pct >= 85 ? 3 : pct >= 60 ? 2 : 1;
   const wrongs = QZ.wrongItems.slice();
+  const metaCopy = QZ.meta;
+
+  // Sarmal veya çok üniteli testlerde ünite bazlı karne oluştur
+  const statKeys = Object.keys(QZ.unitStats).map(Number).sort((a,b) => a - b);
+  let reportHtml = "";
+  if(statKeys.length > 1){
+    const rows = statKeys.map(k => {
+      const st = QZ.unitStats[k];
+      const uPct = Math.round((st.ok / st.total) * 100);
+      const cls = uPct >= 80 ? "good" : uPct >= 50 ? "mid" : "bad";
+      const uTitle = UNITS[k] ? UNITS[k].name : `Ünite ${k + 1}`;
+      return `<div class="qz-u-row"><span>${escapeHtml(uTitle)}</span><span class="qz-u-badge ${cls}">${st.ok}/${st.total} (%${uPct})</span></div>`;
+    }).join("");
+    reportHtml = `<div class="qz-u-report"><h4>📊 Ünite Bazlı Sarmal Analiz</h4>${rows}</div>`;
+  }
+
   $("qzPlay").classList.add("hide");
   $("qzEnd").classList.remove("hide");
   $("qzEnd").innerHTML = `
     <div class="stars">${"⭐".repeat(stars)}${"☆".repeat(3-stars)}</div>
-    <h2>Test Tamamlandı!</h2>
+    <h2>${isSp ? escapeHtml(metaCopy.label) : "Test Tamamlandı!"}</h2>
     <p>Doğru: <b>${QZ.ok}</b> · Yanlış: <b>${QZ.bad}</b> · Başarı: <b>%${pct}</b></p>
+    ${reportHtml}
     <div class="row" style="justify-content:center">
       ${wrongs.length ? `<button id="qzRetryWrong">🔁 Yanlışları Tekrarla (${wrongs.length})</button>` : ""}
       <button class="primary" id="qzAgain">🔄 Yeniden Çöz</button>
+      <button id="qzBackMenu">📋 Test Menüsü</button>
     </div>
   `;
-  $("qzAgain").onclick = () => startQuiz(cur === "all" ? 20 : null);
-  if($("qzRetryWrong")) $("qzRetryWrong").onclick = () => startQuiz(null, wrongs);
+  $("qzAgain").onclick = () => {
+    if(isSp){
+      const pool = buildSpiralPool(metaCopy.upTo, spiralLen);
+      startQuiz(null, pool, metaCopy);
+    } else {
+      startQuiz(cur === "all" ? 20 : null);
+    }
+  };
+  $("qzBackMenu").onclick = resetQuiz;
+  if($("qzRetryWrong")) $("qzRetryWrong").onclick = () => startQuiz(null, wrongs, { ...metaCopy, label: (metaCopy.label || "Test") + " (Yanlışlar)" });
 }
 $("qzGoAll").onclick = () => startQuiz(cur === "all" ? 20 : null);
 $("qzGo10").onclick = () => startQuiz(10);
